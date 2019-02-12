@@ -25,7 +25,7 @@ Assume there exists an abstract state C s.t. C != Bi forall i. Thus, if there ex
 ### NE_may
 Non-existing may transitions may be used in two manners:
 * Updating existing E_may_over entries: Assume a known closure of the form (A, {F1,...,Fk}) exists in the abstract structure. If we learnt that (A,F1) in _NE_may then the known closure may be replaced by (A, {F2,...,Fk}), which may make later searches great again.
-* EE-query handling: when trying to solve a query of the form (A, {F1,...,Fk}), if we know that (A,F1) is in _NE_may, then we can check (A, {F2,...,Fk}) instead, thus making queries smaller. It may also refute a query in that manner.
+* EE-query handling: when trying to solve a query of the form (A, {F1,...,Fk}), if we know that (A,F1) is in _NE_may, then we can check (A, {F2,...,Fk}) instead, thus making queries smaller. It may not, as the resulting set can't possibly be empty (the abstract state that corresponds to the successor of the original node in A is one of the Fi's).
 
 ### E_may_over
 If there exists a set K of abstract states, such that {B1,...,Bn} is a superset of K, and it is known that (A,K) in E_may_over, then it is a proof that (A,{B1,...,Bn}) is in E_may_over, and so the query is proved.
