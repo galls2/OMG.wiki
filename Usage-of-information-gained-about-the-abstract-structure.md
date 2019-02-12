@@ -19,7 +19,8 @@ Suppose we are interested in proving refuting an EE-query (A, {B1,...,Bn}).
 The following kinds of information may be used:
 ### E_may
 Assume there exists an abstract state C s.t. C != Bi forall i. Thus, if there exists a may edge between A and C, then there exists a in A and c in C s.t. (a,c) in R. Thus, it does not hold for a in A that all of its successors are in one of the Bi's, which contradicts closure. 
-However, as may transitions are only learnt by concrete unwinding, such situations may not take place, as such C's will be a part of the Bi's.
+
+**However, as may transitions are only learnt by concrete unwinding, such situations may not take place, as such C's will be a part of the Bi's.**
 
 ### NE_may
 Non-existing may transitions may be used in two manners:
