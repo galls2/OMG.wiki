@@ -20,8 +20,27 @@ The following kinds of information may be used:
 ### E_may
 Assume there exists an abstract state C s.t. C != Bi forall i. Thus, if there exists a may edge between A and C, then there exists a in A and c in C s.t. (a,c) in R. Thus, it does not hold for a in A that all of its successors are in one of the Bi's, which contradicts closure. 
 However, as may transitions are only learnt by concrete unwinding, such situations may not take place, as such C's will be a part of the Bi's.
+
 ### NE_may
 Non-existing may transitions may be used in two manners:
-* Updating existing E_may_over entries: 
+* Updating existing E_may_over entries: Assume a known closure of the form (A, {F1,...,Fk}) exists in the abstract structure. If we learnt that (A,F1) in _NE_may then the known closure may be replaced by (A, {F2,...,Fk}), which may make later searches great again.
+* EE-query handling: when trying to solve a query of the form (A, {F1,...,Fk}), if we know that (A,F1) is in _NE_may, then we can check (A, {F2,...,Fk}) instead, thus making queries smaller. It may also refute a query in that manner.
+
+### E_may_over
+If there exists a set K of abstract states, such that {B1,...,Bn} is a superset of K, and it is known that (A,K) in E_may_over, then it is a proof that (A,{B1,...,Bn}) is in E_may_over, and so the query is proved.
+
+### NE_may_over
+If there exists a set K of abstract states, such that {B1,...,Bn} is a subset of K, and it is known that (A,K) in NE_may_over, then it is a proof that (A,{B1,...,Bn}) is in NE_may_over, and so the query is refuted.
+
 ## AE-closure
-ilanaaaaaaaaaaaa
+Suppose we are interested in proving refuting an AE-query (A, {B1,...,Bn}). 
+The following kinds of information may be used:
+
+### NE_may
+Just like in EE-closure.
+
+### E_must
+If there exists a set K of abstract states, such that {B1,...,Bn} is a superset of K, and it is known that (A,K) in E_must, then it is a proof that (A,{B1,...,Bn}) is in E_must, and so the query is proved.
+
+### E_may_over
+If (A,{B1,...,Bn}) is in E_may_over, it is also in E_must (as of totality). Thus, we can also check it.
