@@ -1,13 +1,22 @@
 Written in Python 2.7.
 
-For the use of AVY:
-- Install AVY.
-- Requires installing BOOST (1.68+)
-(AVY is used for conversion of AIG->DIMACS)
+# Requirements:
+1. Avy
+In order to use the program, one needs a specific usage of Avy.
+Instructions:
 
-For the use of Z3:
-- Install Z3.
+-- TO FILL OUT SOMETIME --
+
+2. Z3:
+git clone https://github.com/Z3Prover/z3
+python scripts/mk_make.py --python
+cd build
+make
+sudo make install
 
 
-Python packages that should be pip installed:
+3. Python packages that should be pip installed:
 - HeapDict
+
+4. AIGER library:
+Should currently be located at ~/Downloads. Will be CHANGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
